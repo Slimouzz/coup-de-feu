@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coup de Feu — Simulateur de restaurant</title>
-<meta name="description" content="Quittez votre patron et ouvrez votre restaurant. Coup de Feu est un simulateur de restaurant en 3D où tout se gère comme dans la vraie vie.">
+<meta name="description" content="Karim, Sophie, Lucas : trois façons d’avoir la dalle. Ouvrez votre restaurant et gérez-le comme dans la vraie vie. Sans publicité, sans minuteur.">
 <meta property="og:title" content="Coup de Feu — Simulateur de restaurant">
 <meta property="og:description" content="Tu as la dalle. Prouve-le. Ouvrez votre restaurant et gérez-le comme dans la vraie vie.">
 <meta property="og:image" content="images/partage.jpg">
@@ -113,6 +113,41 @@
   .founders { display: flex; flex-wrap: wrap; gap: 18px; }
   .founders .card { flex: 1 1 240px; display: flex; gap: 16px; align-items: center; }
   .founders img { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 50%; }
+
+  /* Les personnages en grand : un panneau chacun, le nom en très gros, sa phrase, son atout */
+  .kicker { color: #ffa23a; font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; }
+  .perso { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 46px; align-items: center; padding: 34px 0; }
+  .perso.envers .img { order: 2; }
+  .perso .img img { display: block; width: 100%; height: auto; border-radius: 32px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+  .perso .role { color: #ffa23a; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; }
+  .perso h3 { font-size: clamp(54px, 9vw, 112px); line-height: .92; letter-spacing: -0.045em; margin: 6px 0 18px; text-transform: uppercase; }
+  .perso blockquote { margin: 0 0 18px; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.4; color: #f0f0f3; }
+  .perso p { margin: 0 0 10px; color: var(--mute); font-size: 17px; }
+  .perso .atout { display: inline-block; margin-top: 8px; padding: 10px 14px; border-radius: 14px; background: #17171b; border: 1px solid #2c2c33; color: #e6e6ea; font-size: 15.5px; }
+  .perso .atout b { color: #ffa23a; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .voix { background: var(--card); border: 1px solid #25252a; border-radius: 26px; padding: 22px; display: flex; gap: 20px; align-items: center; }
+  .voix img { flex: 0 0 auto; width: 132px; height: 132px; border-radius: 26px; }
+  .voix h3 { margin: 0; font-size: 26px; letter-spacing: -0.02em; } .voix .role { color: #ffa23a; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .voix blockquote { margin: 10px 0 0; color: #dcdce1; font-size: 17px; line-height: 1.4; }
+  .enseignes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ens { border-radius: 22px; padding: 22px; background: var(--card); border: 1px solid #25252a; }
+  .ens .plaque { display: inline-block; padding: 7px 14px; border-radius: 10px; font-weight: 800; letter-spacing: -0.01em; font-size: 17px; margin-bottom: 12px; }
+  .ens p { margin: 0; color: var(--mute); font-size: 16px; }
+  .rue-img { margin: 0 0 26px; border-radius: 26px; overflow: hidden; border: 1px solid #25252a; } .rue-img img { display: block; width: 100%; height: auto; }
+  .galerie { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .galerie figure { margin: 0; } .galerie img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid #25252a; box-shadow: 0 14px 40px rgba(0, 0, 0, .5); }
+  .galerie figcaption { margin-top: 8px; color: var(--mute); font-size: 15px; } .galerie figcaption b { color: var(--ink); }
+  .prix { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .prix .card .somme { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin: 2px 0 8px; }
+  .prix ul { margin: 0; padding-left: 20px; color: var(--mute); } .prix li { margin: 5px 0; }
+  .prix .card.fort { border-color: #f2701d; }
+  @media (max-width: 820px) {
+    .perso { grid-template-columns: 1fr; gap: 20px; padding: 22px 0; text-align: center; } .perso.envers .img { order: 0; }
+    .perso .img { max-width: 340px; margin: 0 auto; }
+    .deux, .enseignes, .galerie, .prix { grid-template-columns: 1fr; }
+    .voix { flex-direction: column; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -121,7 +156,7 @@
   <header class="top">
     <img src="images/icone.png" alt="">
     <b>Coup de Feu</b><small>· Simulateur de restaurant</small>
-    <nav><a href="#images">Images</a><a href="#jeu">Le jeu</a><a href="#realiste">Réaliste</a></nav>
+    <nav><a href="#fondateurs">Les fondateurs</a><a href="#rue">La rue</a><a href="#images">Images</a><a href="#prix">Prix</a></nav>
   </header>
 
 </div>
@@ -134,38 +169,95 @@
       <p class="lead">Ouvrez <b>votre</b> restaurant et gérez-le comme dans la vraie vie : la carte, l’équipe, les commandes, l’hygiène, les comptes. Et tenez le service quand ça chauffe.</p>
       <ul class="tags"><li>Jeu de gestion</li><li>Salle en 3D</li><li>Chiffres réalistes</li><li>Sans publicité</li></ul>
       <div class="cta">
-        <a class="btn primary" href="https://slim078.itch.io/coup-de-feu">▶ Jouer dans le navigateur</a>
+        <a class="btn primary" href="jouer/">▶ Essayer gratuitement</a>
         <span class="btn soon">Bientôt sur Google Play</span>
       </div>
-      <p class="note">Gratuit pour commencer · Sans publicité · Fonctionne sans connexion</p>
+      <p class="note">Le démarrage rapide est gratuit, ici dans le navigateur · La carrière complète se débloquera sur Google Play</p>
   </div></div>
 </div>
 
-<section id="images">
+<section id="fondateurs">
   <div class="wrap">
-    <h2>Voici le jeu</h2>
-    <p class="sub">De vraies images du jeu : votre salle, vos décisions, vos réussites et vos galères.</p>
-  </div>
-  <div class="shots">
-    <img src="images/2-coup-de-feu.jpg" alt="Midi pile. Ça chauffe.">
-    <img src="images/3-decision.jpg" alt="Un plat raté ? À vous de trancher.">
-    <img src="images/4-reussite.jpg" alt="Quatre étoiles. Savourez la victoire.">
-    <img src="images/5-difficulte.jpg" alt="Une panne en plein rush ? Tenez bon.">
-    <img src="images/6-carte.jpg" alt="Vos plats. Vos prix.">
-    <img src="images/7-equipe.jpg" alt="Recrutez votre équipe.">
-    <img src="images/8-comptes.jpg" alt="Des comptes comme en vrai.">
-    <img src="images/1-intro.jpg" alt="Tu as la dalle. Prouve-le.">
+    <p class="kicker">Les fondateurs</p>
+    <h2>Trois façons d’avoir la dalle</h2>
+    <p class="sub">Chacun arrive avec son passé, son argent et sa revanche à prendre. Vous choisissez qui vous jouez : la partie n’est pas la même.</p>
+
+    <div class="perso">
+      <div class="img"><img src="images/perso-karim.jpg" alt="Karim, toque sur la tête, barbe courte, sourire franc" loading="lazy"></div>
+      <div>
+        <div class="role">Ancien chef de partie</div>
+        <h3>Karim</h3>
+        <blockquote>« Quinze ans à faire briller la carte des autres. Ce matin, c’est mon nom sur la porte. J’ai les mains qui tremblent comme à mon premier service. »</blockquote>
+        <p>Des coupures, des semaines de 70 heures payées 39. Un soir, son chef lui lance : « Si t’es pas content, ouvre le tien. » Il a vidé son livret d’épargne le lendemain.</p>
+        <span class="atout"><b>Son atout :</b> aux fourneaux, il vaut deux commis.</span>
+      </div>
+    </div>
+
+    <div class="perso envers">
+      <div class="img"><img src="images/perso-sophie.jpg" alt="Sophie, cheveux châtains, tablier bleu" loading="lazy"></div>
+      <div>
+        <div class="role">Cadre en reconversion</div>
+        <h3>Sophie</h3>
+        <blockquote>« Douze ans à remplir des tableaux pour des produits que je ne touchais jamais. Ce matin, j’ai un tablier. Et le tableau, c’est le mien. »</blockquote>
+        <p>Elle sait lire un bilan et tenir tête à un fournisseur. Tenir un service à midi et demi, c’est autre chose, et elle le sait.</p>
+        <span class="atout"><b>Son atout :</b> un dossier solide, et des fournisseurs qui l’écoutent.</span>
+      </div>
+    </div>
+
+    <div class="perso">
+      <div class="img"><img src="images/perso-lucas.jpg" alt="Lucas, le plus jeune des trois fondateurs" loading="lazy"></div>
+      <div>
+        <div class="role">Ex-livreur à vélo</div>
+        <h3>Lucas</h3>
+        <blockquote>« Trois ans à livrer les burgers des autres sous la pluie. Aujourd’hui, les livreurs attendent devant chez moi. Je leur ai sorti un banc et de l’eau. »</blockquote>
+        <p>Il a vu quelles cuisines sortaient quarante commandes à l’heure et lesquelles coulaient. Il a 12 000 € et aucune envie de remonter sur le vélo.</p>
+        <span class="atout"><b>Son atout :</b> la livraison n’a aucun secret pour lui.</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="fondateurs">
+<section id="conseillers">
   <div class="wrap">
-    <h2>Choisissez votre fondateur</h2>
-    <p class="sub">Trois parcours, trois façons de démarrer. À vous de choisir qui vous jouez.</p>
-    <div class="founders">
-      <div class="card"><img src="images/portrait-karim.jpg" alt=""><div><h3>Karim</h3><p>Ancien chef de partie. Quinze ans de cuisine : aux fourneaux, il vaut deux commis.</p></div></div>
-      <div class="card"><img src="images/portrait-sophie.jpg" alt=""><div><h3>Sophie</h3><p>Cadre en reconversion. Elle sait lire un bilan et parler à un banquier.</p></div></div>
-      <div class="card"><img src="images/portrait-lucas.jpg" alt=""><div><h3>Lucas</h3><p>Ex-livreur à vélo. Peu d’argent au départ, mais la livraison n’a pas de secret pour lui.</p></div></div>
+    <p class="kicker">Ceux qui veillent sur vous</p>
+    <h2>Deux voix, jamais d’accord</h2>
+    <p class="sub">L’un vous tutoie et dit les choses. L’autre vous vouvoie et ne parle que chiffres. Ils vous préviennent avant chaque souci.</p>
+    <div class="deux">
+      <div class="voix"><img src="images/perso-dede.jpg" alt="Dédé, moustache grise" loading="lazy"><div><div class="role">Le bistrot d’en face</div><h3>Dédé</h3><blockquote>« Trente ans que je tiens le bistrot d’en face, alors écoute-moi : le premier mois, tout le monde se plante un peu. Ça ne veut rien dire. »</blockquote></div></div>
+      <div class="voix"><img src="images/perso-leroy.jpg" alt="Mme Leroy, expert-comptable" loading="lazy"><div><div class="role">Votre expert-comptable</div><h3>Mme Leroy</h3><blockquote>« Je ne vous dis pas de le faire, je vous dis que vous le pouvez. »</blockquote></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="rue">
+  <div class="wrap">
+    <p class="kicker">Le quartier</p>
+    <h2>Une rue, et tous ceux qui y vivent</h2>
+    <p class="sub">Votre restaurant n’est pas seul. Il y a les voisins, la presse locale, un concurrent qui casse les prix, une habituée qui a sa table.</p>
+    <div class="rue-img"><img src="images/jeu-rue.jpg" alt="La rue du jeu vue de dessus : fleuriste, boulangerie, le restaurant, pharmacie, tabac presse." loading="lazy"></div>
+    <div class="enseignes">
+      <div class="ens"><span class="plaque" style="background:#f6ead2;color:#5a3516">Chez vous</span><p>Votre nom sur l’enseigne. Burger, kebab, pizzeria ou brasserie, dans le quartier que vous choisissez.</p></div>
+      <div class="ens"><span class="plaque" style="background:#c9353b;color:#fff">Grillo’s</span><p>La grande enseigne qui ouvre à cinquante mètres avec un menu à moitié prix. Vous suivez, ou vous tenez sur la qualité ?</p></div>
+      <div class="ens"><span class="plaque" style="background:#1d1d1f;color:#fff;border:1px solid #3a3a42">La Gazette du Val</span><p>Le journal du quartier. Une bonne critique remplit la salle un mois. Une mauvaise aussi se lit.</p></div>
+      <div class="ens"><span class="plaque" style="background:#1f8a4c;color:#fff">L’Entraide</span><p>La coopérative qui vous finance sans intérêt : vous remboursez une part de votre chiffre, peu quand ça va mal.</p></div>
+      <div class="ens"><span class="plaque" style="background:#2a4d8f;color:#fff">Le contrôle sanitaire</span><p>Mme Vasseur est réputée stricte mais juste. Elle ne prévient pas, et elle ouvre tous les frigos.</p></div>
+      <div class="ens"><span class="plaque" style="background:#ffa23a;color:#16161a">Mme Okafor</span><p>Votre première habituée. La même place près de la fenêtre, le même plat, sans regarder la carte.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="images">
+  <div class="wrap">
+    <p class="kicker">Le jeu</p>
+    <h2>Voici le jeu</h2>
+    <p class="sub">De vraies captures, prises sur un téléphone tenu à l’horizontale.</p>
+    <div class="galerie">
+      <figure><img src="images/jeu-midi.jpg" alt="Le service du midi : la cuisine, le comptoir, la salle pleine." loading="lazy"><figcaption><b>Midi pile, ça chauffe.</b> Touchez un client pour savoir ce qu’il pense.</figcaption></figure>
+      <figure><img src="images/jeu-soir.jpg" alt="Le restaurant de nuit, enseigne allumée." loading="lazy"><figcaption><b>Le service du soir.</b> L’enseigne s’allume, la rue passe au bleu.</figcaption></figure>
+      <figure><img src="images/jeu-carte.jpg" alt="La carte : prix, coût des ingrédients, ce qu’il reste." loading="lazy"><figcaption><b>Votre carte, vos marges.</b> Trop cher, la salle se vide. Pas assez, vous travaillez pour rien.</figcaption></figure>
+      <figure><img src="images/jeu-courrier.jpg" alt="Un courrier du matin et ses deux réponses." loading="lazy"><figcaption><b>Chaque matin, des gens vous attendent.</b> Chaque réponse a une conséquence.</figcaption></figure>
+      <figure><img src="images/jeu-dede.jpg" alt="Dédé vous souhaite la bienvenue dans la rue." loading="lazy"><figcaption><b>Une histoire qui avance.</b> Dédé, vos clients, votre équipe : on les retrouve au fil des mois.</figcaption></figure>
+      <figure><img src="images/jeu-rue.jpg" alt="La rue de jour." loading="lazy"><figcaption><b>Une vraie rue.</b> Boulangerie, pharmacie, tabac, et les passants qu’il faut convaincre d’entrer.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -179,7 +271,7 @@
       <div class="card"><div class="ic">👨‍🍳</div><h3>L’équipe</h3><p>Embauches, plannings, salaires, moral. Un bon cuisinier se garde.</p></div>
       <div class="card"><div class="ic">📦</div><h3>La marchandise</h3><p>Commandes, fournisseurs, stock. Une rupture en plein midi, et les clients repartent.</p></div>
       <div class="card"><div class="ic">🧼</div><h3>L’hygiène</h3><p>Nettoyage, formation, contrôles surprises. Le contrôleur ne prévient pas.</p></div>
-      <div class="card"><div class="ic">💶</div><h3>Les comptes</h3><p>Prêt, loyer, charges, trésorerie, et votre propre salaire quand le restaurant peut le payer.</p></div>
+      <div class="card"><div class="ic">💶</div><h3>Les comptes</h3><p>Financement, loyer, charges, trésorerie, et votre propre salaire quand le restaurant peut le payer.</p></div>
       <div class="card"><div class="ic">🔥</div><h3>Le coup de feu</h3><p>La file s’allonge, un plat est raté, une table s’impatiente. À vous de trancher, tout de suite.</p></div>
     </div>
   </div>
@@ -191,15 +283,26 @@
       <div>
         <h2>Fidèle au métier</h2>
         <p>En mode Réaliste, les chiffres sont ceux d’un vrai restaurant rapide, calés sur les comptes de la profession.</p>
-        <p>Vous débutez ? Une première journée guidée vous prend par la main, puis votre expert-comptable et votre parrain vous alertent avant chaque souci.</p>
+        <p>Vous débutez ? Une première journée guidée vous prend par la main, puis Dédé et Mme Leroy vous alertent avant chaque souci.</p>
       </div>
       <ul>
         <li>La clientèle se construit par le <b>bouche-à-oreille</b></li>
         <li>Le personnel pèse près de <b>30 %</b> du chiffre</li>
         <li>Il faut des <b>mois</b> avant de se verser un salaire</li>
         <li>Un restaurant qu’on laisse tourner seul <b>finit par couler</b></li>
-        <li>Trois niveaux : Découverte, Réaliste, Impitoyable</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section id="prix">
+  <div class="wrap">
+    <p class="kicker">Le prix</p>
+    <h2>Un prix honnête</h2>
+    <p class="sub">Pas de publicité, pas de diamants, pas d’attente à payer pour avancer.</p>
+    <div class="prix">
+      <div class="card"><h3>Le démarrage rapide</h3><div class="somme">Gratuit</div><ul><li>Un restaurant de burgers déjà monté</li><li>Les deux premiers chapitres</li><li>Sans limite de temps, ici ou sur téléphone</li></ul><p style="margin-top:16px"><a class="btn primary" href="jouer/">▶ Essayer gratuitement</a></p></div>
+      <div class="card fort"><h3>La carrière complète</h3><div class="somme">2,99 €</div><ul><li>Un seul achat, une fois pour toutes</li><li>Créez votre entreprise de zéro avec Karim, Sophie ou Lucas</li><li>Quatre types de restaurant, mode Réaliste</li><li>Deuxième établissement et franchise</li></ul><p style="margin-top:16px"><span class="btn soon">Bientôt sur Google Play</span></p></div>
     </div>
   </div>
 </section>
@@ -208,8 +311,7 @@
   <footer>
     <span>© 2026 Slim RADJOUH · Coup de Feu</span>
     <a href="confidentialite.html">Confidentialité</a>
-    <a href="https://slim078.itch.io/coup-de-feu">itch.io</a>
-    <div style="flex-basis:100%">La vidéo d’introduction du jeu a été générée par intelligence artificielle.</div>
+    <a href="mailto:contact-chutoki@proton.me">Contact</a>
   </footer>
 </div>
 
