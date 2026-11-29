@@ -161,8 +161,8 @@
 
 </div>
 <div class="hero2">
-  <img class="big" src="images/hero.jpg" alt="Karim, bras croisés, devant son restaurant Chez Karim">
-  <img class="small-img" src="images/hero-carre.jpg" alt="Karim, bras croisés, devant son restaurant Chez Karim">
+  <img class="big" src="images/hero.jpg" alt="Le restaurant du jeu et sa rue : boulangerie, pharmacie, tabac, passants">
+  <img class="small-img" src="images/hero-carre.jpg" alt="Le restaurant du jeu et sa rue : boulangerie, pharmacie, tabac, passants">
   <div class="wrap"><div class="txt">
       <div class="eyebrow">🍔 Simulateur de restaurant en 3D</div>
       <h1>Tu as la dalle.<br><span>Prouve-le.</span></h1>
@@ -257,6 +257,8 @@
       <figure><img src="images/jeu-carte.jpg" alt="La carte : prix, coût des ingrédients, ce qu’il reste." loading="lazy"><figcaption><b>Votre carte, vos marges.</b> Trop cher, la salle se vide. Pas assez, vous travaillez pour rien.</figcaption></figure>
       <figure><img src="images/jeu-courrier.jpg" alt="Un courrier du matin et ses deux réponses." loading="lazy"><figcaption><b>Chaque matin, des gens vous attendent.</b> Chaque réponse a une conséquence.</figcaption></figure>
       <figure><img src="images/jeu-dede.jpg" alt="Dédé vous souhaite la bienvenue dans la rue." loading="lazy"><figcaption><b>Une histoire qui avance.</b> Dédé, vos clients, votre équipe : on les retrouve au fil des mois.</figcaption></figure>
+      <figure><img src="images/jeu-equipe.jpg" alt="Le recrutement : les candidats et leurs prétentions." loading="lazy"><figcaption><b>Recrutez votre équipe.</b> Chaque candidat a son caractère, sa fiabilité, son prix.</figcaption></figure>
+      <figure><img src="images/jeu-comptes.jpg" alt="Les finances : trésorerie, chiffre du mois, moyens de financement." loading="lazy"><figcaption><b>Des comptes comme en vrai.</b> Trésorerie, charges, financement, expliqués simplement.</figcaption></figure>
       <figure><img src="images/jeu-rue.jpg" alt="La rue de jour." loading="lazy"><figcaption><b>Une vraie rue.</b> Boulangerie, pharmacie, tabac, et les passants qu’il faut convaincre d’entrer.</figcaption></figure>
     </div>
   </div>
@@ -315,5 +317,14 @@
   </footer>
 </div>
 
+<script>
+  // Les trois fondateurs sont à égalité, comme dans le jeu : leur ordre est tiré au sort à chaque visite.
+  (function () {
+    var bloc = document.querySelector('#fondateurs .wrap'); if (!bloc) return;
+    var l = Array.prototype.slice.call(bloc.querySelectorAll('.perso'));
+    for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = l[i]; l[i] = l[j]; l[j] = x; }
+    l.forEach(function (p, k) { p.classList.toggle('envers', k % 2 === 1); bloc.appendChild(p); });
+  })();
+</script>
 </body>
 </html>
