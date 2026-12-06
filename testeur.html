@@ -5,56 +5,166 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coup de Feu — Devenir testeur</title>
 <meta name="description" content="Testez Coup de Feu sur Android avant sa sortie : trois étapes, deux minutes, gratuit.">
+<meta property="og:title" content="Coup de Feu — Devenez testeur">
+<meta property="og:description" content="Ouvrez votre restaurant avant tout le monde. Trois étapes, deux minutes, gratuit, sur Android.">
+<meta property="og:image" content="https://slimouzz.github.io/coup-de-feu/images/partage.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="images/icone.png">
 <style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1d1d1f; background: #f5f5f7; margin: 0; padding: 24px 16px; }
-  main { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 28px 24px; }
-  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 26px 0 6px; }
-  .sous { color: #6e6e73; font-size: 15px; margin: 0 0 8px; }
-  .etape { border: 1px solid #e5e5ea; border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
-  .etape h2 { margin: 0 0 4px; }
-  .etape p { margin: 4px 0 12px; }
-  a.bouton { display: inline-block; background: #0071e3; color: #fff; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 999px; }
-  a.bouton:hover { background: #0077ed; }
-  .note { color: #6e6e73; font-size: 14px; }
-  ul { padding-left: 20px; margin: 6px 0; }
+  :root { --ink:#f5f5f7; --mute:#a1a1a6; --bg:#0b0b0d; --card:#17171b; --line:#25252a; --accent:#ffa23a; --grad:linear-gradient(160deg,#ffa23a,#ff5a4e); }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: var(--ink); background: var(--bg); margin: 0; }
+  img { display: block; max-width: 100%; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .marque { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 18px; }
+  .marque img { width: 40px; height: 40px; border-radius: 10px; }
+  .retour { color: var(--mute); text-decoration: none; font-size: 15px; }
+  .retour:hover { color: var(--ink); }
+
+  .ouverture { position: relative; border-radius: 26px; overflow: hidden; min-height: 480px; display: flex; align-items: center; background: #15110e; }
+  .ouverture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; }
+  .ouverture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,13,.94) 0%, rgba(11,11,13,.82) 34%, rgba(11,11,13,0) 62%); }
+  .ouverture .texte { position: relative; z-index: 1; padding: 40px; max-width: 520px; }
+  .kicker { color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
+  .sous { font-size: 18px; color: #e3e3e6; margin: 0 0 20px; }
+  .pastilles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .pastilles li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 5px 13px; font-size: 14px; }
+
+  section { margin: 56px 0; }
+  h2 { font-size: clamp(23px, 3.4vw, 30px); line-height: 1.2; margin: 0 0 6px; letter-spacing: -.01em; }
+  .chapeau { color: var(--mute); margin: 0 0 22px; max-width: 640px; }
+
+  .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .etape { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; }
+  .numero { width: 42px; height: 42px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .etape h3 { font-size: 19px; margin: 0 0 6px; line-height: 1.25; }
+  .etape p { color: var(--mute); margin: 0 0 18px; flex: 1; }
+  .btn { display: block; text-align: center; background: var(--grad); color: #fff; text-decoration: none; font-weight: 700; padding: 13px 18px; border-radius: 16px; box-shadow: 0 8px 22px rgba(255,110,60,.28); }
+  .btn:hover { filter: brightness(1.07); }
+  .rappel { margin: 18px 0 0; color: var(--mute); font-size: 15px; }
+  .rappel strong { color: var(--ink); }
+
+  .captures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .captures figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .captures img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .captures figcaption { padding: 12px 16px 14px; font-size: 15px; color: var(--mute); }
+  .captures figcaption strong { display: block; color: var(--ink); font-size: 16px; }
+
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .carte { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+  .carte h2 { font-size: 21px; margin-bottom: 10px; }
+  .carte ul { margin: 0; padding-left: 20px; color: var(--mute); }
+  .carte li { margin: 6px 0; }
+  .carte p { color: var(--mute); margin: 0 0 12px; }
+  .carte p:last-child { margin-bottom: 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--mute); font-size: 14px; }
+  footer p { margin: 0 0 8px; max-width: 720px; }
+
+  @media (max-width: 820px) {
+    .etapes, .captures, .deux { grid-template-columns: 1fr; }
+    .ouverture { min-height: 0; border-radius: 22px; display: block; }
+    .ouverture > img { position: static; height: auto; aspect-ratio: 4 / 3; object-position: 66% 50%; }
+    .ouverture::after { display: none; }
+    .ouverture .texte { padding: 22px 20px 24px; max-width: none; }
+    section { margin: 40px 0; }
+    .sous { font-size: 17px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Devenir testeur de Coup de Feu</h1>
-  <p class="sous">Jouez avant tout le monde, gratuitement, sur votre téléphone Android. Trois étapes, deux minutes.</p>
+<div class="wrap">
+  <header class="top">
+    <a class="marque" href="index.html"><img src="images/icone.png" alt="">Coup de Feu</a>
+    <a class="retour" href="index.html">Voir le site</a>
+  </header>
 
-  <div class="etape">
-    <h2>1. Rejoignez le groupe des testeurs</h2>
-    <p>Ouvrez le groupe avec le compte Google de votre téléphone (celui du Play Store), puis touchez « Rejoindre le groupe ».</p>
-    <a class="bouton" href="https://groups.google.com/g/coup-de-feu-testeurs" target="_blank" rel="noopener" data-goatcounter-click="testeur-groupe">Rejoindre le groupe</a>
+  <div class="ouverture">
+    <img src="images/fondateurs.jpg" alt="Les trois fondateurs devant le restaurant Le Coup de Feu">
+    <div class="texte">
+      <p class="kicker">Test avant la sortie · Android</p>
+      <h1>Ouvrez votre restaurant avant tout le monde</h1>
+      <p class="sous">Devenez testeur de Coup de Feu, le simulateur de restaurant en 3D. Trois étapes, deux minutes.</p>
+      <ul class="pastilles">
+        <li>Gratuit</li>
+        <li>Sans publicité</li>
+        <li>Téléphone Android</li>
+      </ul>
+    </div>
   </div>
 
-  <div class="etape">
-    <h2>2. Acceptez l'invitation au test</h2>
-    <p>Toujours avec le même compte Google, touchez « Devenir testeur ».</p>
-    <a class="bouton" href="https://play.google.com/apps/testing/com.coupdefeu.jeu" target="_blank" rel="noopener" data-goatcounter-click="testeur-invitation">Devenir testeur</a>
-  </div>
+  <section>
+    <h2>Trois étapes pour jouer</h2>
+    <p class="chapeau">Gardez le même compte Google du début à la fin : celui du Play Store de votre téléphone.</p>
+    <div class="etapes">
+      <div class="etape">
+        <div class="numero">1</div>
+        <h3>Rejoignez le groupe des testeurs</h3>
+        <p>Ouvrez le groupe, puis touchez « Rejoindre le groupe ».</p>
+        <a class="btn" href="https://groups.google.com/g/coup-de-feu-testeurs" target="_blank" rel="noopener" data-goatcounter-click="testeur-groupe">Rejoindre le groupe</a>
+      </div>
+      <div class="etape">
+        <div class="numero">2</div>
+        <h3>Acceptez l'invitation au test</h3>
+        <p>Sur la page de Google Play, touchez « Devenir testeur ».</p>
+        <a class="btn" href="https://play.google.com/apps/testing/com.coupdefeu.jeu" target="_blank" rel="noopener" data-goatcounter-click="testeur-invitation">Devenir testeur</a>
+      </div>
+      <div class="etape">
+        <div class="numero">3</div>
+        <h3>Installez le jeu</h3>
+        <p>Installez Coup de Feu depuis Google Play, comme n'importe quel jeu.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.coupdefeu.jeu" target="_blank" rel="noopener" data-goatcounter-click="testeur-installer">Ouvrir dans Google Play</a>
+      </div>
+    </div>
+    <p class="rappel"><strong>Gardez le jeu installé au moins 14 jours.</strong> C'est la durée que Google demande avant d'autoriser la sortie : c'est ce qui nous aide le plus.</p>
+  </section>
 
-  <div class="etape">
-    <h2>3. Installez le jeu</h2>
-    <p>Installez Coup de Feu depuis Google Play, et gardez-le au moins 14 jours : c'est la durée que Google demande avant la sortie.</p>
-    <a class="bouton" href="https://play.google.com/store/apps/details?id=com.coupdefeu.jeu" target="_blank" rel="noopener" data-goatcounter-click="testeur-installer">Ouvrir dans Google Play</a>
-  </div>
+  <section>
+    <h2>Ce que vous allez tester</h2>
+    <p class="chapeau">Vous ouvrez un restaurant, vous choisissez la carte et les prix, vous recrutez, et vous tenez le service.</p>
+    <div class="captures">
+      <figure>
+        <img src="images/jeu-midi.jpg" alt="Le restaurant en plein service du midi" loading="lazy">
+        <figcaption><strong>Tenez le coup de feu</strong>Tout le monde arrive en même temps.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/jeu-carte.jpg" alt="L'écran de la carte du restaurant" loading="lazy">
+        <figcaption><strong>Composez votre carte</strong>Vos plats, vos prix, vos marges.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/jeu-soir.jpg" alt="Le restaurant pendant le service du soir" loading="lazy">
+        <figcaption><strong>Faites grandir l'affaire</strong>Du premier client à la salle pleine.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <h2>Ça n'affiche rien ?</h2>
-  <ul>
-    <li>Vérifiez que vous êtes connecté avec le même compte Google aux trois étapes.</li>
-    <li>Ouvrez les liens dans Chrome, pas depuis WhatsApp ou Messenger.</li>
-    <li>Après l'étape 1, attendez quelques minutes avant l'étape 2.</li>
-    <li>Le jeu n'existe que sur Android pour l'instant.</li>
-  </ul>
+  <section class="deux">
+    <div class="carte">
+      <h2>Ça n'affiche rien ?</h2>
+      <ul>
+        <li>Vérifiez que vous utilisez le même compte Google aux trois étapes.</li>
+        <li>Ouvrez les liens dans Chrome, pas depuis WhatsApp ou Messenger.</li>
+        <li>Après l'étape 1, attendez quelques minutes avant l'étape 2.</li>
+        <li>Le jeu n'existe que sur Android pour l'instant.</li>
+      </ul>
+    </div>
+    <div class="carte">
+      <h2>Votre avis compte</h2>
+      <p>Dites-nous ce qui vous plaît et ce qui vous bloque. Chaque retour est lu.</p>
+      <p><a href="mailto:contact-chutoki@proton.me">contact-chutoki@proton.me</a></p>
+    </div>
+  </section>
 
-  <h2>Votre avis compte</h2>
-  <p>Dites-nous ce qui vous plaît et ce qui vous bloque : <a href="mailto:contact-chutoki@proton.me">contact-chutoki@proton.me</a></p>
-  <p class="note">Le groupe sert uniquement à donner l'accès au test. La liste des membres n'est visible que par l'éditeur, et aucun message ne vous sera envoyé par ce groupe.</p>
-  <p class="note"><a href="index.html">Retour au site</a></p>
-</main>
+  <footer>
+    <p>Le groupe sert uniquement à donner l'accès au test. La liste des membres n'est visible que par l'éditeur, et aucun message ne vous sera envoyé par ce groupe.</p>
+    <p><a href="index.html">Retour au site de Coup de Feu</a></p>
+  </footer>
+</div>
 <script src="mesure.js" defer></script>
 </body>
 </html>
